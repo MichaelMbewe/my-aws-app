@@ -1,23 +1,15 @@
-#!/usr/bin/env node
+const express = require('express');
+const app = express();
+const PORT = process.env.PORT || 5000;
 
-// import the express app
-const server = require('./app')
-require('dotenv').config({ silent: true }) // load environmental variables from a hidden file named .env
+app.get('/', (req, res) => {
+  res.json({ message: 'App deployed successfully! Michael Mbewe - AWS Experiment Complete!' });
+});
 
-// which port to listen for HTTP(S) requests
-const port = process.env.PORT || 3000
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'OK', timestamp: new Date() });
+});
 
-// call a function to start listening to the port
-const listener = server.listen(port, function () {
-  console.log(`Server running on port: ${port}`)
-})
-
-// a function to stop listening to the port
-const close = () => {
-  listener.close()
-}
-
-// export the close function
-module.exports = {
-  close: close,
-}
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
